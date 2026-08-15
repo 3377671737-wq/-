@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffd9a0">
+  <title>衣酱 · 今日穿搭</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="weather-cloudy">
+  <div class="atmosphere" id="atmosphere"></div>
+
+  <div class="page">
+    <header>
+      <div class="header-row">
+        <h1>👗 衣酱 · 今日穿搭</h1>
+        <button id="openSettings" class="gear-btn" title="偏好设置">⚙️</button>
+      </div>
+      <p class="sub">26°C 穿衣法则 · 今天穿什么不用想</p>
+    </header>
+
+    <div id="statusText" class="status" hidden></div>
+
+    <section class="card weather-card">
+      <div class="weather-main">
+        <div class="weather-emoji" id="weatherEmoji">⛅</div>
+        <div class="weather-info">
+          <div class="city" id="cityName">--</div>
+          <div class="weather-text" id="weatherText">加载中…</div>
+          <div class="date" id="dateText"></div>
+        </div>
+      </div>
+      <div class="temps">
+        <div class="temp max"><span id="tempMax">--</span>°<small>最高</small></div>
+        <div class="temp-divider"></div>
+        <div class="temp min"><span id="tempMin">--</span>°<small>最低</small></div>
+      </div>
+      <div class="meta" id="metaText"></div>
+    </section>
+
+    <section class="card look-card">
+      <div class="look-top">
+        <div class="mannequin" id="mannequin">
+          <div class="m-rain" id="mRain" hidden>☂️</div>
+          <div class="m-head">🙂</div>
+          <div class="m-neck"></div>
+          <div class="m-torso"><span id="mTop">👕</span></div>
+          <div class="m-pants"><span id="mBottom">👖</span></div>
+          <div class="m-shoes"><span id="mShoes">👟</span></div>
+          <div class="m-inner" id="mInner"></div>
+        </div>
+        <div class="look-right">
+          <div class="style-tag" id="styleTag">简约日常</div>
+          <div class="flatlay" id="flatlay"></div>
+          <div class="palette" id="palette"></div>
+          <div class="look-items" id="lookItems"></div>
+          <div class="tip-line" id="lookTip"></div>
+        </div>
+      </div>
+      <div class="look-meta">
+        <div class="formula" id="formulaText">26°C − ?°C = ?°C</div>
+        <div class="adjustments" id="adjustments"></div>
+        <div class="color-tip" id="colorTip"></div>
+        <div class="outfit-total"><span id="totalText"></span></div>
+      </div>
+      <div class="note" id="noteText"></div>
+    </section>
+
+    <section class="outfit" id="outfitList">
+      <div class="outfit-item loading-item">搭配计算中…</div>
+    </section>
+    <section class="tips" id="extras"></section>
+
+    <section class="card quote-card">
+      <div class="greeting" id="greetingText"></div>
+      <div class="praise" id="praiseText"></div>
+    </section>
+
+    <div class="actions">
+      <button id="shareBtn" class="primary-btn">🖼️ 生成今日穿搭卡</button>
+    </div>
+
+    <section class="card badge-card">
+      <div class="badge-title">🎁 小惊喜</div>
+      <div class="badges" id="badgeList"></div>
+    </section>
+
+    <footer>
+      <div class="trivia" id="triviaText"></div>
+      <div class="footer-note">本地运行 · 你的数据只存在自己的浏览器里</div>
+    </footer>
+  </div>
+
+  <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-header">
+      <span>⚙️ 偏好设置</span>
+      <button id="drawerClose" class="drawer-close" title="关闭">✕</button>
+    </div>
+    <div class="setting">
+      <label>我的城市</label>
+      <div class="search-row">
+        <input id="cityInput" placeholder="输入城市，如：上海" list="cityList" autocomplete="off">
+        <datalist id="cityList"></datalist>
+        <button id="cityBtn" class="ghost-btn">查询</button>
+      </div>
+      <div class="chips" id="cityChips"></div>
+    </div>
+    <div class="setting">
+      <label>我的风格</label>
+      <div class="chips" id="styleChips"></div>
+    </div>
+    <div class="setting">
+      <label>体感偏好</label>
+      <div class="chips" id="preferChips"></div>
+    </div>
+    <div class="setting">
+      <label>我的衣库 <small>（优先从这里搭配，缺的自动用默认衣库补）</small></label>
+      <form id="addItemForm" class="add-form">
+        <input id="itemName" placeholder="衣服名字，如：黑色短袖" maxlength="30" required>
+        <select id="itemCategory"></select>
+        <div class="warm-row">
+          <input type="range" id="itemWarmth" min="0" max="9" step="0.5" value="2">
+          <span id="itemWarmthVal">2°C</span>
+        </div>
+        <label class="check"><input type="checkbox" id="itemWater"> 防水</label>
+        <button type="submit" class="mini-btn">添加</button>
+      </form>
+      <p class="hint">保暖度参考：短袖 1 · 长袖 2 · 针织 3 · 风衣 5 · 薄羽绒 7 · 厚羽绒 9</p>
+      <ul id="wardrobeList" class="wardrobe-list"></ul>
+    </div>
+  </aside>
+
+  <div class="modal" id="cardModal" hidden>
+    <div class="modal-box">
+      <canvas id="cardCanvas" width="720" height="960"></canvas>
+      <div class="modal-actions">
+        <button id="downloadBtn" class="primary-btn">💾 保存卡片</button>
+        <button id="closeModal" class="ghost-btn">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="/garments.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

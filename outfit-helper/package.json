@@ -1,0 +1,20 @@
+{
+  "name": "outfit-helper",
+  "version": "1.0.0",
+  "description": "衣酱 · 今日穿搭助手 —— 基于 26°C 穿衣法则的今日穿搭推荐网页，零第三方依赖",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check db.js && node --check recommend.js && node --check public/garments.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "keywords": [
+    "outfit",
+    "weather",
+    "穿搭",
+    "26度穿衣法则"
+  ],
+  "license": "MIT"
+}
